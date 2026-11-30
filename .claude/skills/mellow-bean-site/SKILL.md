@@ -195,10 +195,15 @@ images/           웹용 사진
 
 ### 8-2. 메뉴 (`menu.html`)
 - 페이지 제목 `Menu`와 그 아래 짧은 하늘색 밑줄
-- 카테고리별로 나눈다: **Coffee / Non-Coffee / Dessert**
-- 사진 있는 메뉴는 카드(사진 + 이름 + 한 줄 설명 + 가격)로 보여 준다. 모바일 2열, 데스크톱 3열.
-- 사진 없는 메뉴는 카드 아래에 텍스트 목록(이름 ······ 가격)으로 넣는다.
+- **메뉴 데이터는 Supabase `menu_items` 표에서 불러온다.** HTML에 메뉴를 직접 적지 않는다. 메뉴 추가·수정은 `sql/03_manage_menu.sql`의 SQL로 한다.
+- 카드 구성: 정사각형 사진 → 카테고리(작은 하늘색 글씨) → 이름 → 한 줄 설명 → 가격
+- 사진이 없는 메뉴(`image_url`이 null)는 연한 배경에 "Mellow Bean" 글씨가 들어간 카드로 보인다.
+- 한 줄에 4개(모바일 2개)씩 놓고, 넘치면 다음 줄로 넘어간다. 한 페이지에 12개까지 보인다.
+- 13개부터는 아래에 페이지 번호(‹ 1 2 ›)가 나온다. 현재 페이지 번호는 `--color-sky-strong` 배경이다.
+- 사진에 마우스를 올리면 긴 설명(`detail`, 없으면 한 줄 설명)이 사진 위에 겹쳐 보인다. 흰 막(94%)과 1px 테두리를 쓰고, 서서히 나타나는 효과 없이 바로 보인다. 팝업은 쓰지 않는다.
+  - 터치 기기(마우스 없음)는 사진을 누르면 보이고, 다시 누르면 숨는다. 키보드는 Tab으로 사진을 선택하면 보인다.
 - 가격은 `--color-sky-strong`
+- Supabase 공개 키는 `js/script.js` 맨 위에 있다. 방문자는 RLS 규칙과 `grant select` 권한에 따라 판매 중인 메뉴를 읽기만 할 수 있다.
 
 ### 8-3. 갤러리 (`gallery.html`)
 - 페이지 제목 `Gallery`와 짧은 소개 한 줄 (`#mellowbean 의 순간들`)
@@ -246,7 +251,8 @@ images/           웹용 사진
 
 ## 10. 코딩 규칙
 
-- 순수 HTML + CSS만 쓴다. JavaScript는 모바일 메뉴 토글에만 쓴다. 프레임워크와 라이브러리(Bootstrap, jQuery 등)는 쓰지 않는다.
+- 순수 HTML + CSS + JavaScript만 쓴다. JavaScript는 모바일 메뉴 토글, Supabase 메뉴 불러오기, 페이지 번호, 터치 기기의 메뉴 설명 보이기에만 쓴다. 프레임워크와 라이브러리(Bootstrap, jQuery, supabase-js 등)는 쓰지 않는다. Supabase는 `fetch`로 REST API를 직접 호출한다.
+- 데이터베이스에서 온 글자는 반드시 `textContent`로 넣는다. `innerHTML`은 쓰지 않는다.
 - 모든 페이지에 `<html lang="ko">`, `<meta charset="UTF-8">`, `<meta name="viewport" content="width=device-width, initial-scale=1">`를 넣는다.
 - 각 페이지 `<title>`: `Mellow Bean | 메뉴`처럼 쓴다. 홈은 `Mellow Bean`만 쓴다.
 - 의미에 맞는 태그를 쓴다: `<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`

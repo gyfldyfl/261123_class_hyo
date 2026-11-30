@@ -60,60 +60,13 @@
       <div class="container">
         <h2 class="section-title">Menu</h2>
 
-        <!-- 메뉴 카드: 데스크톱에서 한 줄에 4개, 모바일에서 2개 -->
-        <div class="menu-grid">
-          <article class="menu-card">
-            <img src="images/cafe-latte.jpg" alt="나뭇잎 라떼아트가 그려진 유리잔 카페라떼" width="1000" height="864" loading="lazy">
-            <p class="menu-category">Coffee</p>
-            <h3 class="menu-name">카페라떼</h3>
-            <p class="menu-desc">부드러운 우유와 에스프레소</p>
-            <p class="menu-price">5,000</p>
-          </article>
-          <article class="menu-card">
-            <img src="images/hand-drip-coffee.jpg" alt="핸드드립으로 내리는 오늘의 커피" width="1000" height="666" loading="lazy">
-            <p class="menu-category">Coffee</p>
-            <h3 class="menu-name">오늘의 핸드드립</h3>
-            <p class="menu-desc">바리스타가 고른 싱글오리진</p>
-            <p class="menu-price">6,000</p>
-          </article>
-          <article class="menu-card">
-            <img src="images/strawberry-latte.jpg" alt="생딸기를 올린 분홍빛 딸기라떼" width="729" height="1000" loading="lazy">
-            <p class="menu-category">Non-Coffee</p>
-            <h3 class="menu-name">딸기라떼</h3>
-            <p class="menu-desc">생딸기를 갈아 넣은 시즌 메뉴</p>
-            <p class="menu-price">6,000</p>
-          </article>
-          <article class="menu-card">
-            <img src="images/lemonade.jpg" alt="줄무늬 빨대가 꽂힌 노란 레몬에이드" width="753" height="1000" loading="lazy">
-            <p class="menu-category">Non-Coffee</p>
-            <h3 class="menu-name">레몬에이드</h3>
-            <p class="menu-desc">직접 담근 레몬청과 탄산</p>
-            <p class="menu-price">5,500</p>
-          </article>
-          <article class="menu-card">
-            <img src="images/tiramisu.jpg" alt="초콜릿 조각을 올린 티라미수" width="1000" height="753" loading="lazy">
-            <p class="menu-category">Dessert</p>
-            <h3 class="menu-name">티라미수</h3>
-            <p class="menu-desc">마스카포네 크림과 초콜릿</p>
-            <p class="menu-price">6,500</p>
-          </article>
-          <article class="menu-card">
-            <img src="images/latte-cookie-set.jpg" alt="하트 라떼아트 머그와 초코칩 쿠키" width="1000" height="841" loading="lazy">
-            <p class="menu-category">Dessert</p>
-            <h3 class="menu-name">라떼 &amp; 쿠키 세트</h3>
-            <p class="menu-desc">카페라떼와 수제 초코칩 쿠키</p>
-            <p class="menu-price">7,000</p>
-          </article>
+        <!-- 메뉴 카드: Supabase에서 불러와 js/script.js가 채움
+             한 줄에 4개(모바일 2개), 한 페이지에 12개 -->
+        <p class="menu-status" id="menu-status">메뉴를 불러오는 중…</p>
+        <div class="menu-grid" id="menu-grid"></div>
 
-          <!-- 사진 없는 메뉴: 두 번째 줄의 빈 2칸을 채움 -->
-          <div class="menu-more">
-            <p class="menu-category">More Coffee</p>
-            <ul class="menu-list">
-              <li><span>아메리카노</span><span class="menu-price">4,500</span></li>
-              <li><span>바닐라라떼</span><span class="menu-price">5,500</span></li>
-            </ul>
-          </div>
-        </div>
+        <!-- 페이지 번호: 메뉴가 12개를 넘으면 나타남 -->
+        <nav class="pagination" id="menu-pagination" aria-label="메뉴 페이지"></nav>
       </div>
     </section>
 

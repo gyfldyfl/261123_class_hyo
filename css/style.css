@@ -283,18 +283,141 @@ h1, h2, h3, h4 {
 
 
 /* ---------- 5. 메뉴 ---------- */
+/* 불러오는 중 / 오류 / 메뉴 없음 안내 문구 */
+.menu-status {
+  padding: 48px 0;
+  color: var(--color-text-sub);
+  text-align: center;
+}
+
+.menu-status[hidden] {
+  display: none;
+}
+
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 32px 16px;
 }
 
+/* 메뉴 카드 */
+.menu-card {
+  min-width: 0;
+}
+
+/* 사진 칸: 마우스를 올리면 설명이 사진 위에 겹쳐 보임 */
+.menu-media {
+  position: relative;
+  margin-bottom: 12px;
+  outline: none;
+}
+
+.menu-media:focus-visible {
+  outline: 2px solid var(--color-sky-strong);
+  outline-offset: 2px;
+}
+
 /* 사진: 작은 정사각형 */
-.menu-card img {
+.menu-thumb {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  margin-bottom: 12px;
+}
+
+/* 사진 위 설명: 평소엔 숨김 → 마우스 올림 / 키보드 선택 / 터치(.is-active) 때 보임
+   움직임 최소 원칙: 서서히 나타나는 효과 없이 바로 보임 */
+.menu-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--color-line);
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0;                   /* 숨겨도 화면 낭독기는 읽을 수 있게 opacity 사용 */
+  overflow: hidden;
+}
+
+.menu-media:hover .menu-overlay,
+.menu-media:focus-visible .menu-overlay,
+.menu-media.is-active .menu-overlay {
+  opacity: 1;
+}
+
+/* 마우스를 올리면 메뉴 이름도 하늘색으로 */
+.menu-card:has(.menu-media:hover) .menu-name,
+.menu-card:has(.menu-media.is-active) .menu-name {
+  color: var(--color-sky-strong);
+}
+
+/* 휴대폰처럼 좁은 카드에서는 설명 글씨를 조금 작게 */
+@media (max-width: 767px) {
+  .menu-overlay {
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+/* 사진 없는 메뉴: 연한 배경에 로고 글씨 */
+.menu-thumb--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-soft);
+  border: 1px solid var(--color-line);
+  color: var(--color-sky);
+  font-family: var(--font-title);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+
+/* 페이지 번호 */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 48px;
+}
+
+.pagination:empty {
+  display: none;
+}
+
+.page-btn {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.page-btn:hover {
+  color: var(--color-sky-strong);
+}
+
+.page-btn[aria-current="page"] {
+  background: var(--color-sky-strong);
+  border-color: var(--color-sky-strong);
+  color: #FFFFFF;
+}
+
+.page-btn:disabled {
+  color: var(--color-line);
+  cursor: default;
+}
+
+/* 키보드 사용자를 위한 포커스 표시를 사이트 색으로 */
+.page-btn:focus-visible {
+  outline: 2px solid var(--color-sky-strong);
+  outline-offset: -2px;
 }
 
 /* 카테고리: 카드 위 작은 하늘색 글씨 */
@@ -317,28 +440,6 @@ h1, h2, h3, h4 {
 .menu-price {
   margin-top: 4px;
   color: var(--color-sky-strong);
-}
-
-/* 사진 없는 메뉴 묶음: 모바일에서는 한 줄 전체, 큰 화면에서는 2칸 */
-.menu-more {
-  grid-column: 1 / -1;
-}
-
-/* 사진 없는 메뉴: 이름 ······ 가격 */
-.menu-list {
-  margin-top: 8px;
-  border-top: 1px solid var(--color-line);
-}
-
-.menu-list li {
-  display: flex;
-  justify-content: space-between;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--color-line);
-}
-
-.menu-list .menu-price {
-  margin-top: 0;
 }
 
 
@@ -445,10 +546,6 @@ h1, h2, h3, h4 {
   /* 메뉴: 한 줄에 4개 */
   .menu-grid {
     grid-template-columns: repeat(4, 1fr);
-  }
-
-  .menu-more {
-    grid-column: span 2;
   }
 
   /* 갤러리: 한 줄에 4칸 (매장 사진 2칸 + 2장 / 4장) */
