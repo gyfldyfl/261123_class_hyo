@@ -41,11 +41,24 @@ document.addEventListener('keydown', (e) => {
 window.matchMedia('(min-width: 768px)').addEventListener('change', closeMenu);
 
 
-/* ---------- 2. Supabase 연결 정보 ---------- */
-// 공개용 주소와 키 (사이트에 노출되어도 괜찮은 값)
+/* ---------- 우측 상단 Login / Logout ---------- */
+// 로그인되어 있으면 Login 대신 Logout을 보여주고, 누르면 로그아웃
+const headerLogin = document.getElementById('header-login');
+if (supabaseAuth.getSession()) {
+  headerLogin.textContent = 'Logout';
+  headerLogin.href = '#';
+  headerLogin.addEventListener('click', async (e) => {
+    e.preventDefault();
+    await supabaseAuth.signOut();
+    headerLogin.textContent = 'Login';
+    window.location.reload();
+  });
+}
+
+
+/* ---------- 2. Supabase에서 메뉴 불러오기 ---------- */
+// 주소와 공개 키는 js/supabase-client.js 에 있음 (index.html에서 먼저 불러옴)
 // 보안은 Supabase의 RLS 규칙이 담당: 방문자는 "판매 중인 메뉴 읽기"만 가능
-const SUPABASE_URL = 'https://lfqkkfzxtmnbmspqtpbl.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_AlZ95RVj7o2E9ryeJMQ4jw_rKqfSiOm';
 
 const PAGE_SIZE = 12;        // 한 페이지에 보여줄 메뉴 수
 
@@ -63,7 +76,7 @@ async function loadMenus() {
     + '&order=sort_order.asc,id.asc';
 
   try {
-    const res = await fetch(url, { headers: { apikey: SUPABASE_KEY } });
+    const res = await fetch(url, { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     menus = await res.json();
 

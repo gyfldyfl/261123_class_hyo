@@ -20,6 +20,9 @@
     <div class="header-inner">
       <a href="#top" class="logo">Mellow Bean</a>
 
+      <!-- 우측 상단 로그인 (로그인 상태면 js/script.js가 Logout으로 바꿈) -->
+      <a href="login.html" class="header-login" id="header-login">Login</a>
+
       <!-- 모바일에서만 보이는 ☰ 버튼 -->
       <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">☰</button>
 
@@ -129,6 +132,8 @@
     </div>
   </footer>
 
+  <!-- 순서 중요: Supabase 연결 → 사이트 동작 -->
+  <script src="js/supabase-client.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>

@@ -15,6 +15,7 @@
   --color-line: #E5E9ED;        /* 구분선 */
   --color-sky: #8FD0F5;         /* 장식용 하늘색 (밑줄 등) */
   --color-sky-strong: #1A78B8;  /* 진한 하늘색 (버튼, 가격, 링크) */
+  --color-error: #C0392B;       /* 오류 메시지 (로그인 실패 등) */
 
   /* 폰트 */
   --font-title: 'Jua', sans-serif;
@@ -512,6 +513,209 @@ h1, h2, h3, h4 {
 }
 
 
+/* ---------- 9. 로그인 / 회원가입 (login.html) ---------- */
+
+/* 헤더 우측 상단 Login 링크
+   모바일: 로고 …… Login ☰  /  태블릿 이상: 로고 …… Menu Gallery Location Login */
+.header-login {
+  margin-left: auto;            /* 오른쪽으로 밀기 */
+  margin-right: 4px;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.header-login:hover {
+  color: var(--color-sky-strong);
+}
+
+.header-login[aria-current="page"] {
+  border-bottom-color: var(--color-sky);
+}
+
+/* 로그인 / 회원가입 상자: 화면 가운데 하나 */
+.auth-box {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  border: 1px solid var(--color-line);
+}
+
+/* 입력칸 */
+.field {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--color-text-sub);
+  font-size: 14px;
+}
+
+.field-label small {
+  font-size: 12px;
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 16px;              /* 16px 미만이면 아이폰이 입력할 때 화면을 확대함 */
+  transition: border-color 0.2s;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--color-sky-strong);
+}
+
+/* 꽉 찬 버튼 / 테두리 버튼 */
+.btn-block {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid var(--color-sky-strong);
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn-outline {
+  background: var(--color-bg);
+  color: var(--color-sky-strong);
+}
+
+.btn-outline:hover {
+  background: var(--color-sky-strong);
+  color: #FFFFFF;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* 아이디 찾기 · 비밀번호 찾기 · 회원가입 (작은 글씨) */
+.auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 16px;
+  color: var(--color-text-sub);
+  font-size: 13px;
+}
+
+.auth-links span[aria-hidden] {
+  color: var(--color-line);
+}
+
+.text-link {
+  padding: 4px;
+  border: none;
+  background: none;
+  color: var(--color-text-sub);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.text-link:hover {
+  color: var(--color-sky-strong);
+}
+
+/* 소셜 로그인: 카카오 · 구글 · 애플
+   (예외: 사이트는 각진 모서리가 원칙이지만, 소셜 아이콘만 동그랗게) */
+.social-login {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-line);
+  text-align: center;
+}
+
+.social-title {
+  margin-bottom: 16px;
+  color: var(--color-text-sub);
+  font-size: 13px;
+}
+
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;           /* 동그란 아이콘 */
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.social-btn:focus-visible {
+  outline: 2px solid var(--color-sky-strong);
+  outline-offset: 3px;
+}
+
+/* 각 회사 공식 색 */
+.social-kakao {
+  background: #FEE500;
+}
+
+.social-kakao:hover {
+  background: #F5DC00;
+}
+
+.social-google {
+  background: #FFFFFF;
+  border-color: var(--color-line);
+}
+
+.social-google:hover {
+  background: var(--color-bg-soft);
+}
+
+.social-apple {
+  background: #000000;
+}
+
+.social-apple:hover {
+  background: #333333;
+}
+
+/* 결과 메시지 */
+.auth-message {
+  margin-bottom: 24px;
+  padding: 14px 16px;
+  border: 1px solid currentColor;
+  font-size: 15px;
+}
+
+.auth-message[hidden] {
+  display: none;
+}
+
+.auth-message.is-success {
+  color: var(--color-sky-strong);
+}
+
+.auth-message.is-error {
+  color: var(--color-error);
+}
+
+
 /* ---------- 8. 반응형 (큰 화면) ---------- */
 
 /* 태블릿 이상: 768px~ */
@@ -543,6 +747,21 @@ h1, h2, h3, h4 {
     border-bottom-color: var(--color-sky);
   }
 
+  /* 메뉴 링크 다음에 Login이 오도록 순서 조정 */
+  .site-nav {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .header-login {
+    order: 2;
+    margin: 0 0 0 32px;
+  }
+
+  .header-login:hover {
+    border-bottom-color: var(--color-sky);
+  }
+
   /* 메뉴: 한 줄에 4개 */
   .menu-grid {
     grid-template-columns: repeat(4, 1fr);
@@ -551,6 +770,10 @@ h1, h2, h3, h4 {
   /* 갤러리: 한 줄에 4칸 (매장 사진 2칸 + 2장 / 4장) */
   .gallery-grid {
     grid-template-columns: repeat(4, 1fr);
+  }
+
+  .auth-box {
+    padding: 40px 32px;
   }
 
   .about-inner {

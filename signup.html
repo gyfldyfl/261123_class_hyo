@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mellow Bean | 회원가입</title>
+
+  <!-- 폰트: 제목용 Jua, 본문용 Gowun Dodum -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== 헤더: 로고(홈으로) + 우측 상단 Login ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Mellow Bean</a>
+      <a href="login.html" class="header-login">Login</a>
+    </div>
+  </header>
+
+  <main class="section auth-page">
+    <div class="container">
+
+      <!-- ===== 회원정보 입력 ===== -->
+      <section class="auth-box" aria-labelledby="signup-title">
+        <h1 class="section-title" id="signup-title">Sign Up</h1>
+
+        <!-- 결과 메시지 (성공: 하늘색 / 실패: 빨간색) -->
+        <p class="auth-message" id="auth-message" role="status" aria-live="polite" hidden></p>
+
+        <form id="signup-form" novalidate>
+          <label class="field">
+            <span class="field-label">이름</span>
+            <input type="text" name="name" autocomplete="name" maxlength="30" required>
+          </label>
+          <label class="field">
+            <span class="field-label">이메일 <small>(로그인 아이디로 사용)</small></span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label class="field">
+            <span class="field-label">비밀번호 <small>(6자 이상)</small></span>
+            <input type="password" name="password" autocomplete="new-password" minlength="6" required>
+          </label>
+          <label class="field">
+            <span class="field-label">비밀번호 확인</span>
+            <input type="password" name="passwordConfirm" autocomplete="new-password" required>
+          </label>
+          <label class="field">
+            <span class="field-label">전화번호 <small>(선택)</small></span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="numeric" placeholder="010-0000-0000">
+          </label>
+          <button type="submit" class="btn btn-block">가입하기</button>
+        </form>
+
+        <p class="auth-links">
+          이미 회원이신가요?
+          <a href="login.html" class="text-link">로그인</a>
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="logo">Mellow Bean</p>
+      <p>대구광역시 중구 동성로 00, 1층 · 매일 10:00 – 21:00 (월 휴무)</p>
+      <p>02-000-0000 · @mellowbean.cafe</p>
+      <p class="copyright">© 2026 Mellow Bean</p>
+    </div>
+  </footer>
+
+  <!-- 순서 중요: Supabase 연결 → 공용 기능 → 회원가입 화면 동작 -->
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth-common.js"></script>
+  <script src="js/signup.js"></script>
+</body>
+</html>
