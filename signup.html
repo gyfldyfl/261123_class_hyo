@@ -14,11 +14,16 @@
 </head>
 <body>
 
-  <!-- ===== 헤더: 로고(홈으로) + 우측 상단 Login ===== -->
+  <!-- ===== 헤더: 로고(홈으로) + 우측 상단 Cart · My · Login ===== -->
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="logo">Mellow Bean</a>
-      <a href="login.html" class="header-login">Login</a>
+      <!-- 우측 상단: Cart(담은 개수) · My(로그인했을 때만) · Login/Logout → js/site-header.js -->
+      <div class="header-account">
+        <a href="cart.html" class="header-link" id="header-cart">Cart<span class="cart-count" id="cart-count" hidden></span></a>
+        <a href="mypage.html" class="header-link" id="header-my" hidden>My</a>
+        <a href="login.html" class="header-link" id="header-login">Login</a>
+      </div>
     </div>
   </header>
 
@@ -75,8 +80,11 @@
     </div>
   </footer>
 
-  <!-- 순서 중요: Supabase 연결 → 공용 기능 → 회원가입 화면 동작 -->
+  <!-- 순서 중요: Supabase 연결 → 공용 도구 → 장바구니 → 헤더 → 로그인 공용 기능 → 회원가입 화면 동작 -->
   <script src="js/supabase-client.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cart-store.js"></script>
+  <script src="js/site-header.js"></script>
   <script src="js/auth-common.js"></script>
   <script src="js/signup.js"></script>
 </body>

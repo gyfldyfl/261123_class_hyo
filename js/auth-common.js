@@ -45,6 +45,39 @@ function toKoreanError(error) {
 }
 
 
+/* ---------- 주문·찜·탈퇴 오류 → 한국어 메시지 ---------- */
+// Supabase 함수(place_order 등)가 보낸 오류 이름을 사람이 읽을 수 있는 말로 바꿈
+const DATA_ERROR_MESSAGES = {
+  not_logged_in: '로그인이 끝났어요. 다시 로그인해 주세요.',
+  empty_cart: '주문할 메뉴가 없어요.',
+  too_many_items: '한 번에 30가지까지 주문할 수 있어요.',
+  invalid_quantity: '수량은 1개부터 20개까지 고를 수 있어요.',
+  invalid_pickup: '픽업 시간을 다시 골라 주세요.',
+  request_too_long: '요청 사항은 100자까지 쓸 수 있어요.',
+  menu_unavailable: '판매가 끝난 메뉴가 있어요. 장바구니를 다시 확인해 주세요.',
+  invalid_option: '메뉴 옵션이 바뀌었어요. 장바구니에서 빼고 다시 담아 주세요.',
+  cannot_cancel: '이미 만들기 시작한 주문은 취소할 수 없어요. 매장에 연락해 주세요.',
+  wrong_password: '비밀번호가 틀렸어요.',
+  closed_today: '오늘(월요일)은 쉬는 날이라 주문을 받지 않아요.',
+  closed_now: '지금은 주문을 받지 않아요. 주문 가능 시간: 매일 10:00–20:30 (월요일 휴무)',
+  pickup_after_close: '마감(21:00) 전에 픽업할 수 있는 시간으로 골라 주세요.',
+};
+
+function toKoreanDataError(error) {
+  const message = error?.message || '';
+  if (DATA_ERROR_MESSAGES[message]) return DATA_ERROR_MESSAGES[message];
+
+  // 로그인 정보가 만료됨
+  if (error?.status === 401 || error?.code === 'PGRST301') return DATA_ERROR_MESSAGES.not_logged_in;
+
+  // Supabase에 표나 함수가 아직 없음 → sql 폴더의 05~07번 파일을 실행해야 함
+  if (['PGRST202', 'PGRST205', '42P01', '42883'].includes(error?.code)) {
+    return '이 기능이 아직 준비되지 않았어요. (관리자: sql 폴더의 05~07번 파일을 Supabase에서 실행해 주세요)';
+  }
+  return toKoreanError(error);
+}
+
+
 /* ---------- 요청 중에는 버튼을 잠가서 두 번 눌리지 않게 ---------- */
 function setBusy(form, busy, busyText) {
   const button = form.querySelector('button[type="submit"]');

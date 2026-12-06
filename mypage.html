@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mellow Bean | 마이페이지</title>
+
+  <!-- 폰트: 제목용 Jua, 본문용 Gowun Dodum -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== 헤더: 로고(홈으로) + 우측 상단 Cart · My · Login ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Mellow Bean</a>
+      <!-- 우측 상단: Cart(담은 개수) · My(로그인했을 때만) · Login/Logout → js/site-header.js -->
+      <div class="header-account">
+        <a href="cart.html" class="header-link" id="header-cart">Cart<span class="cart-count" id="cart-count" hidden></span></a>
+        <a href="mypage.html" class="header-link" id="header-my" aria-current="page" hidden>My</a>
+        <a href="login.html" class="header-link" id="header-login">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+
+      <!-- 제목 + 로그아웃 (휴대폰 화면에서는 헤더에 Logout이 없어서 여기서 로그아웃) -->
+      <div class="mypage-head">
+        <h1 class="section-title">My Page</h1>
+        <button type="button" class="text-link" id="mypage-logout">로그아웃</button>
+      </div>
+      <p class="mypage-hello" id="mypage-hello">회원 정보를 불러오는 중…</p>
+
+      <!-- ===== 탭 4개 ===== -->
+      <div class="tabs" role="tablist" aria-label="마이페이지 메뉴">
+        <button type="button" class="tab" role="tab" id="tab-info" data-tab="info" aria-controls="panel-info" aria-selected="true">내 정보</button>
+        <button type="button" class="tab" role="tab" id="tab-orders" data-tab="orders" aria-controls="panel-orders" aria-selected="false" tabindex="-1">주문 내역</button>
+        <button type="button" class="tab" role="tab" id="tab-favorites" data-tab="favorites" aria-controls="panel-favorites" aria-selected="false" tabindex="-1">찜한 메뉴</button>
+        <button type="button" class="tab" role="tab" id="tab-account" data-tab="account" aria-controls="panel-account" aria-selected="false" tabindex="-1">계정 관리</button>
+      </div>
+
+      <!-- 결과 메시지 (성공: 하늘색 / 실패: 빨간색) -->
+      <p class="auth-message mypage-message" id="auth-message" role="status" aria-live="polite" hidden></p>
+
+      <!-- ----- 탭 1. 내 정보 ----- -->
+      <section class="tab-panel" role="tabpanel" id="panel-info" aria-labelledby="tab-info">
+        <dl class="info-table">
+          <div><dt>이름</dt><dd id="info-name">-</dd></div>
+          <div><dt>이메일</dt><dd id="info-email">-</dd></div>
+          <div><dt>전화번호</dt><dd id="info-phone">-</dd></div>
+          <div><dt>가입일</dt><dd id="info-joined">-</dd></div>
+          <div><dt>로그인 방식</dt><dd id="info-provider">-</dd></div>
+        </dl>
+      </section>
+
+      <!-- ----- 탭 2. 주문 내역 ----- -->
+      <section class="tab-panel" role="tabpanel" id="panel-orders" aria-labelledby="tab-orders" hidden>
+        <p class="menu-status" id="orders-status">주문 내역을 불러오는 중…</p>
+        <div class="empty-box" id="orders-empty" hidden>
+          <p>아직 주문한 메뉴가 없어요.</p>
+          <a href="index.html#menu" class="btn">메뉴 보러 가기</a>
+        </div>
+        <ul class="order-history" id="order-history"></ul>
+      </section>
+
+      <!-- ----- 탭 3. 찜한 메뉴 (홈 메뉴와 같은 카드) ----- -->
+      <section class="tab-panel" role="tabpanel" id="panel-favorites" aria-labelledby="tab-favorites" hidden>
+        <p class="menu-status" id="favorites-status">찜한 메뉴를 불러오는 중…</p>
+        <div class="empty-box" id="favorites-empty" hidden>
+          <p>아직 찜한 메뉴가 없어요. 메뉴 카드의 ♡를 눌러 보세요.</p>
+          <a href="index.html#menu" class="btn">메뉴 보러 가기</a>
+        </div>
+        <div class="menu-grid" id="favorites-grid"></div>
+      </section>
+
+      <!-- ----- 탭 4. 계정 관리 ----- -->
+      <section class="tab-panel" role="tabpanel" id="panel-account" aria-labelledby="tab-account" hidden>
+
+        <!-- 비밀번호 변경 (이메일로 가입한 회원만) -->
+        <div class="account-block" id="password-block">
+          <h2 class="block-title">비밀번호 변경</h2>
+          <form id="password-form" novalidate>
+            <!-- 비밀번호 관리 프로그램이 어느 계정인지 알 수 있게 (화면에는 안 보임) -->
+            <input type="email" name="username" id="password-username" autocomplete="username" hidden>
+            <label class="field">
+              <span class="field-label">지금 비밀번호</span>
+              <input type="password" name="current" autocomplete="current-password" required>
+            </label>
+            <label class="field">
+              <span class="field-label">새 비밀번호 <small>(6자 이상)</small></span>
+              <input type="password" name="next" autocomplete="new-password" minlength="6" required>
+            </label>
+            <label class="field">
+              <span class="field-label">새 비밀번호 확인</span>
+              <input type="password" name="confirm" autocomplete="new-password" required>
+            </label>
+            <button type="submit" class="btn btn-block">비밀번호 바꾸기</button>
+          </form>
+        </div>
+        <p class="account-block text-sub" id="password-social" hidden>
+          구글·카카오로 가입한 계정은 비밀번호가 없어서 바꿀 수 없어요.
+        </p>
+
+        <!-- 회원 탈퇴 -->
+        <div class="account-block">
+          <h2 class="block-title">회원 탈퇴</h2>
+          <p class="text-sub withdraw-note">탈퇴하면 내 정보, 찜한 메뉴, 주문 내역이 모두 지워지고 되돌릴 수 없어요.</p>
+          <form id="withdraw-form" novalidate>
+            <label class="field" id="withdraw-password-field">
+              <span class="field-label">비밀번호 확인</span>
+              <input type="password" name="password" autocomplete="current-password">
+            </label>
+            <button type="submit" class="btn btn-block btn-danger">탈퇴하기</button>
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="logo">Mellow Bean</p>
+      <p>대구광역시 중구 동성로 00, 1층 · 매일 10:00 – 21:00 (월 휴무)</p>
+      <p>02-000-0000 · @mellowbean.cafe</p>
+      <p class="copyright">© 2026 Mellow Bean</p>
+    </div>
+  </footer>
+
+  <!-- 순서 중요: Supabase 연결 → 공용 도구 → 장바구니 → 헤더 → 안내 메시지 → 메뉴 카드 → 마이페이지 동작 -->
+  <script src="js/supabase-client.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cart-store.js"></script>
+  <script src="js/site-header.js"></script>
+  <script src="js/auth-common.js"></script>
+  <script src="js/menu-card.js"></script>
+  <script src="js/mypage.js"></script>
+</body>
+</html>

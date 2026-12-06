@@ -20,8 +20,12 @@
     <div class="header-inner">
       <a href="#top" class="logo">Mellow Bean</a>
 
-      <!-- 우측 상단 로그인 (로그인 상태면 js/script.js가 Logout으로 바꿈) -->
-      <a href="login.html" class="header-login" id="header-login">Login</a>
+      <!-- 우측 상단: Cart(담은 개수) · My(로그인했을 때만) · Login/Logout → js/site-header.js -->
+      <div class="header-account">
+        <a href="cart.html" class="header-link" id="header-cart">Cart<span class="cart-count" id="cart-count" hidden></span></a>
+        <a href="mypage.html" class="header-link" id="header-my" hidden>My</a>
+        <a href="login.html" class="header-link" id="header-login">Login</a>
+      </div>
 
       <!-- 모바일에서만 보이는 ☰ 버튼 -->
       <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">☰</button>
@@ -132,8 +136,12 @@
     </div>
   </footer>
 
-  <!-- 순서 중요: Supabase 연결 → 사이트 동작 -->
+  <!-- 순서 중요: Supabase 연결 → 공용 도구 → 장바구니 → 헤더 → 메뉴 카드 → 홈 화면 동작 -->
   <script src="js/supabase-client.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cart-store.js"></script>
+  <script src="js/site-header.js"></script>
+  <script src="js/menu-card.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>

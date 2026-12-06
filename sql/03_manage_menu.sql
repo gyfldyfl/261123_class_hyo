@@ -22,22 +22,29 @@ order by sort_order;
 -- [B] 사진 있는 메뉴 추가 → 사이트에 카드로 표시
 --     사진 파일은 먼저 images 폴더에 넣어두세요
 --     category 는 'Coffee', 'Non-Coffee', 'Dessert' 중 하나
---     순서대로: 분류, 이름, 한 줄 설명(카드 아래), 긴 설명(사진에 마우스 올리면), 가격, 사진, 순서
+--     옵션은 나중에 바꾸려면 08_manage_orders.sql 의 [E] 사용
+--     순서대로: 분류, 이름, 한 줄 설명(카드 아래), 긴 설명(사진에 마우스 올리면), 가격, 사진, 순서,
+--              온도('both' HOT/ICE · 'hot' · 'ice' · 'none' 없음), 사이즈 고르기(true/false), 샷 추가(true/false)
 --     메뉴는 한 줄에 4개, 한 페이지에 12개씩 보이고 13번째부터 2페이지로 넘어감
 -- ---------------------------------------------------------
-insert into menu_items (category, name, description, detail, price, image_url, sort_order)
+insert into menu_items (category, name, description, detail, price, image_url, sort_order,
+                        temperature, size_option, shot_option)
 values ('Non-Coffee', '말차라떼', '진한 말차와 우유',
         '제주산 말차를 곱게 풀어 우유와 섞었습니다. 쌉싸름하면서도 부드러운 맛이에요.',
-        6000, 'images/matcha-latte.jpg', 9);
+        6000, 'images/matcha-latte.jpg', 9,
+        'both', true, false);
 
 
 -- ---------------------------------------------------------
 -- [C] 사진 없는 메뉴 추가 → 사이트에 "Mellow Bean" 글씨 카드로 표시
+--     (마지막 줄: 콜드브루는 ICE만, 사이즈 고르기 O, 샷 추가 X)
 -- ---------------------------------------------------------
-insert into menu_items (category, name, description, detail, price, image_url, sort_order)
+insert into menu_items (category, name, description, detail, price, image_url, sort_order,
+                        temperature, size_option, shot_option)
 values ('Coffee', '콜드브루', '12시간 우려낸 깔끔한 맛',
         '찬물로 12시간 동안 천천히 우려내 쓴맛 없이 깔끔합니다.',
-        5000, null, 10);
+        5000, null, 10,
+        'ice', true, false);
 
 
 -- ---------------------------------------------------------
@@ -82,6 +89,7 @@ update menu_items set sort_order = 4 where name = '카페라떼';
 
 -- ---------------------------------------------------------
 -- [I] 메뉴 완전히 삭제 (되돌릴 수 없음! 보통은 [G] 숨기기 추천)
+--     이 메뉴를 찜한 기록도 함께 지워짐 (주문 내역에는 이름·가격이 남음)
 -- ---------------------------------------------------------
 delete from menu_items
 where name = '바닐라라떼';

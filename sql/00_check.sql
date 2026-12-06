@@ -6,7 +6,8 @@
 -- 정상일 때:
 --   1. 표 존재     → 있음
 --   2. 열 목록     → id, category, name, description, price, image_url,
---                     sort_order, is_available, created_at, detail  (10개)
+--                     sort_order, is_available, created_at, detail,
+--                     temperature, size_option, shot_option  (13개)
 --   3. 보안(RLS)   → 켜짐
 --   4. 읽기 규칙   → 누구나 판매 중인 메뉴 읽기
 --   5. 메뉴 개수   → 8

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mellow Bean | 주문하기</title>
+
+  <!-- 폰트: 제목용 Jua, 본문용 Gowun Dodum -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== 헤더: 로고(홈으로) + 우측 상단 Cart · My · Login ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Mellow Bean</a>
+      <!-- 우측 상단: Cart(담은 개수) · My(로그인했을 때만) · Login/Logout → js/site-header.js -->
+      <div class="header-account">
+        <a href="cart.html" class="header-link" id="header-cart">Cart<span class="cart-count" id="cart-count" hidden></span></a>
+        <a href="mypage.html" class="header-link" id="header-my" hidden>My</a>
+        <a href="login.html" class="header-link" id="header-login">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container page-narrow">
+      <h1 class="section-title">Order</h1>
+
+      <!-- 안내 메시지 (주문 실패 등) -->
+      <p class="auth-message" id="auth-message" role="status" aria-live="polite" hidden></p>
+
+      <!-- 영업시간이 아닐 때 안내 (js/order.js) -->
+      <p class="auth-message is-error" id="order-closed" role="status" hidden></p>
+
+      <!-- 불러오는 중 -->
+      <p class="menu-status" id="order-loading">주문 정보를 불러오는 중…</p>
+
+      <!-- 장바구니가 비었을 때 -->
+      <div class="empty-box" id="order-empty" hidden>
+        <p>주문할 메뉴가 없어요. 먼저 장바구니에 담아 주세요.</p>
+        <a href="index.html#menu" class="btn">메뉴 보러 가기</a>
+      </div>
+
+      <!-- ===== 주문서 ===== -->
+      <form id="order-form" hidden novalidate>
+
+        <!-- 1. 주문 메뉴 (장바구니 내용, 여기서는 보기만) -->
+        <section class="order-block">
+          <h2 class="block-title">주문 메뉴</h2>
+          <ul class="order-lines" id="order-lines"></ul>
+          <p class="cart-total"><span>합계</span><strong id="order-total"></strong></p>
+          <a href="cart.html" class="text-link order-edit">장바구니에서 바꾸기</a>
+        </section>
+
+        <!-- 2. 받는 방법: 매장 픽업만 -->
+        <section class="order-block">
+          <h2 class="block-title">받는 방법</h2>
+          <p>매장 픽업</p>
+          <p class="text-sub">대구광역시 중구 동성로 00, 1층 (반월당역 북쪽 도보 5분)</p>
+        </section>
+
+        <!-- 3. 픽업 시간 -->
+        <fieldset class="order-block">
+          <legend class="block-title">픽업 시간</legend>
+          <div class="chip-row">
+            <label class="chip"><input type="radio" name="pickup" value="15" checked><span>15분 뒤</span></label>
+            <label class="chip"><input type="radio" name="pickup" value="30"><span>30분 뒤</span></label>
+            <label class="chip"><input type="radio" name="pickup" value="60"><span>1시간 뒤</span></label>
+          </div>
+          <p class="text-sub pickup-note" id="pickup-note"></p>
+        </fieldset>
+
+        <!-- 4. 요청 사항 (선택) -->
+        <section class="order-block">
+          <h2 class="block-title"><label for="order-request">요청 사항 <small>(선택)</small></label></h2>
+          <textarea class="textarea" id="order-request" name="request" maxlength="100" rows="3" placeholder="예: 시럽은 조금만 넣어 주세요"></textarea>
+          <p class="text-sub char-count"><span id="request-count">0</span> / 100</p>
+        </section>
+
+        <!-- 5. 결제: 매장에서 -->
+        <section class="order-block">
+          <h2 class="block-title">결제</h2>
+          <p>매장에서 결제 (카드 · 현금)</p>
+          <p class="text-sub">메뉴를 받을 때 계산대에서 결제해 주세요.</p>
+        </section>
+
+        <p class="text-sub order-hours">주문 가능 시간: 매일 10:00–20:30 (월요일 휴무)</p>
+        <button type="submit" class="btn btn-block" id="order-submit">주문하기</button>
+      </form>
+
+      <!-- ===== 주문 완료 ===== -->
+      <section class="order-done" id="order-done" hidden aria-labelledby="done-title">
+        <h2 class="done-title" id="done-title" tabindex="-1">주문이 접수됐어요</h2>
+        <dl class="info-table">
+          <div><dt>주문 번호</dt><dd id="done-id"></dd></div>
+          <div><dt>픽업 예정</dt><dd id="done-pickup"></dd></div>
+          <div><dt>합계</dt><dd id="done-total"></dd></div>
+          <div><dt>결제</dt><dd>매장에서 결제</dd></div>
+        </dl>
+        <p class="text-sub">주문 상태(접수 → 제조 중 → 픽업 가능)는 마이페이지 주문 내역에서 볼 수 있어요.</p>
+        <div class="button-row">
+          <a href="index.html" class="btn btn-outline">홈으로</a>
+          <a href="mypage.html#orders" class="btn">주문 내역 보기</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="logo">Mellow Bean</p>
+      <p>대구광역시 중구 동성로 00, 1층 · 매일 10:00 – 21:00 (월 휴무)</p>
+      <p>02-000-0000 · @mellowbean.cafe</p>
+      <p class="copyright">© 2026 Mellow Bean</p>
+    </div>
+  </footer>
+
+  <!-- 순서 중요: Supabase 연결 → 공용 도구 → 장바구니 → 헤더 → 안내 메시지 → 주문 화면 동작 -->
+  <script src="js/supabase-client.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cart-store.js"></script>
+  <script src="js/site-header.js"></script>
+  <script src="js/auth-common.js"></script>
+  <script src="js/order.js"></script>
+</body>
+</html>

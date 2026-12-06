@@ -23,6 +23,13 @@ create table if not exists menu_items (
 -- 예전에 만든 표에 긴 설명 열이 없으면 추가
 alter table menu_items add column if not exists detail text;
 
+-- 주문 옵션 칸 (06_create_orders.sql 에도 같은 내용이 있음)
+-- temperature: 'both'(HOT/ICE 고르기) / 'hot'(HOT만) / 'ice'(ICE만) / 'none'(온도 없음, 디저트)
+alter table menu_items add column if not exists temperature text not null default 'none'
+  check (temperature in ('both', 'hot', 'ice', 'none'));
+alter table menu_items add column if not exists size_option boolean not null default false;  -- 레귤러/라지(+500원)
+alter table menu_items add column if not exists shot_option boolean not null default false;  -- 샷 추가(+500원)
+
 -- 보안 잠금: 기본적으로 아무도 읽고 쓸 수 없게
 alter table menu_items enable row level security;
 

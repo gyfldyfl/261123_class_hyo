@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mellow Bean | 장바구니</title>
+
+  <!-- 폰트: 제목용 Jua, 본문용 Gowun Dodum -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== 헤더: 로고(홈으로) + 우측 상단 Cart · My · Login ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Mellow Bean</a>
+      <!-- 우측 상단: Cart(담은 개수) · My(로그인했을 때만) · Login/Logout → js/site-header.js -->
+      <div class="header-account">
+        <a href="cart.html" class="header-link" id="header-cart" aria-current="page">Cart<span class="cart-count" id="cart-count" hidden></span></a>
+        <a href="mypage.html" class="header-link" id="header-my" hidden>My</a>
+        <a href="login.html" class="header-link" id="header-login">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container page-narrow">
+      <h1 class="section-title">Cart</h1>
+
+      <!-- 안내 메시지 (예: 판매가 끝난 메뉴를 뺐을 때) -->
+      <p class="auth-message" id="auth-message" role="status" aria-live="polite" hidden></p>
+
+      <!-- 장바구니가 비었을 때 -->
+      <div class="empty-box" id="cart-empty" hidden>
+        <p>장바구니가 비어 있어요.</p>
+        <a href="index.html#menu" class="btn">메뉴 보러 가기</a>
+      </div>
+
+      <!-- 담은 메뉴 목록: js/cart.js 가 채움 -->
+      <ul class="cart-list" id="cart-list"></ul>
+
+      <!-- 합계 + 주문하기 -->
+      <div class="cart-summary" id="cart-summary" hidden>
+        <p class="cart-total"><span>합계</span><strong id="cart-total"></strong></p>
+        <p class="text-sub">매장 픽업 주문이에요. 결제는 매장에서 메뉴를 받을 때 해 주세요.</p>
+        <!-- 영업시간이 아닐 때 안내 (js/cart.js) -->
+        <p class="hours-note" id="cart-hours" hidden></p>
+        <div class="button-row">
+          <a href="index.html#menu" class="btn btn-outline">메뉴 더 담기</a>
+          <a href="order.html" class="btn">주문하기</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="logo">Mellow Bean</p>
+      <p>대구광역시 중구 동성로 00, 1층 · 매일 10:00 – 21:00 (월 휴무)</p>
+      <p>02-000-0000 · @mellowbean.cafe</p>
+      <p class="copyright">© 2026 Mellow Bean</p>
+    </div>
+  </footer>
+
+  <!-- 순서 중요: Supabase 연결 → 공용 도구 → 장바구니 → 헤더 → 안내 메시지 → 장바구니 화면 동작 -->
+  <script src="js/supabase-client.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cart-store.js"></script>
+  <script src="js/site-header.js"></script>
+  <script src="js/auth-common.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

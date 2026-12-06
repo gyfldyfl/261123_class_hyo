@@ -3,7 +3,7 @@
    1. 모바일 ☰ 메뉴 열기/닫기
    2. Supabase에서 메뉴 불러오기 → 카드 그리기
    3. 페이지 번호 (한 페이지에 12개)
-   ※ 메뉴 사진에 마우스를 올리면 긴 설명이 사진 위에 보임 (터치 기기는 누르면 보임)
+   ※ 카드 모양·찜·담기는 js/menu-card.js, 헤더 Login/Logout은 js/site-header.js
    ========================================================= */
 
 
@@ -41,21 +41,6 @@ document.addEventListener('keydown', (e) => {
 window.matchMedia('(min-width: 768px)').addEventListener('change', closeMenu);
 
 
-/* ---------- 우측 상단 Login / Logout ---------- */
-// 로그인되어 있으면 Login 대신 Logout을 보여주고, 누르면 로그아웃
-const headerLogin = document.getElementById('header-login');
-if (supabaseAuth.getSession()) {
-  headerLogin.textContent = 'Logout';
-  headerLogin.href = '#';
-  headerLogin.addEventListener('click', async (e) => {
-    e.preventDefault();
-    await supabaseAuth.signOut();
-    headerLogin.textContent = 'Login';
-    window.location.reload();
-  });
-}
-
-
 /* ---------- 2. Supabase에서 메뉴 불러오기 ---------- */
 // 주소와 공개 키는 js/supabase-client.js 에 있음 (index.html에서 먼저 불러옴)
 // 보안은 Supabase의 RLS 규칙이 담당: 방문자는 "판매 중인 메뉴 읽기"만 가능
@@ -72,11 +57,15 @@ let currentPage = 1;
 // Supabase에서 판매 중인 메뉴를 순서대로 가져오기
 async function loadMenus() {
   const url = `${SUPABASE_URL}/rest/v1/menu_items`
-    + '?select=id,category,name,description,detail,price,image_url'
+    + '?select=id,category,name,description,detail,price,image_url,temperature,size_option,shot_option'
     + '&order=sort_order.asc,id.asc';
 
   try {
-    const res = await fetch(url, { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } });
+    // 메뉴와 내 찜 목록(로그인한 경우)을 동시에 불러오기
+    const [res] = await Promise.all([
+      fetch(url, { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }),
+      favoriteStore.load(),
+    ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     menus = await res.json();
 
@@ -97,72 +86,10 @@ function showStatus(text) {
   menuStatus.hidden = false;
 }
 
-// 가격 5000 → "5,000"
-function formatPrice(price) {
-  return Number(price).toLocaleString('ko-KR');
-}
-
-// 사진 칸 만들기 (사진이 없으면 연한 배경 + 로고 글씨)
-function createThumb(menu) {
-  if (menu.image_url) {
-    const img = document.createElement('img');
-    img.className = 'menu-thumb';
-    img.src = menu.image_url;
-    img.alt = menu.name;
-    img.loading = 'lazy';
-    img.width = 400;
-    img.height = 400;
-    return img;
-  }
-  const empty = document.createElement('div');
-  empty.className = 'menu-thumb menu-thumb--empty';
-  empty.setAttribute('aria-hidden', 'true');
-  empty.textContent = 'Mellow Bean';
-  return empty;
-}
-
-// 글자 요소 만들기 (textContent 사용 → 데이터에 HTML이 섞여도 안전)
-function createText(tag, className, text) {
-  const el = document.createElement(tag);
-  el.className = className;
-  el.textContent = text ?? '';
-  return el;
-}
-
-// 마우스가 없는 기기(휴대폰·태블릿)인지 확인
-const isTouch = window.matchMedia('(hover: none)');
-
-// 메뉴 카드 1개 만들기
+// 메뉴 카드 1개 만들기 (js/menu-card.js)
+// 로그인 안 한 사람이 하트를 누르면 로그인 후 다시 메뉴로 돌아옴
 function createCard(menu) {
-  const card = document.createElement('article');
-  card.className = 'menu-card';
-
-  // 사진 칸 + 그 위에 겹쳐지는 설명 (긴 설명이 없으면 한 줄 설명을 보여줌)
-  const media = document.createElement('div');
-  media.className = 'menu-media';
-  media.tabIndex = 0;          // 키보드 Tab으로 선택해도 설명이 보이게
-  media.append(
-    createThumb(menu),
-    createText('p', 'menu-overlay', menu.detail || menu.description),
-  );
-
-  // 터치 기기: 사진을 누르면 설명 보이기 / 다시 누르면 숨기기
-  media.addEventListener('click', () => {
-    if (!isTouch.matches) return;
-    const wasActive = media.classList.contains('is-active');
-    menuGrid.querySelectorAll('.menu-media.is-active')
-      .forEach((el) => el.classList.remove('is-active'));
-    if (!wasActive) media.classList.add('is-active');
-  });
-
-  card.append(
-    media,
-    createText('p', 'menu-category', menu.category),
-    createText('h3', 'menu-name', menu.name),
-    createText('p', 'menu-desc', menu.description),
-    createText('p', 'menu-price', formatPrice(menu.price)),
-  );
-  return card;
+  return createMenuCard(menu, { loginNext: 'index.html#menu' });
 }
 
 
